@@ -55,13 +55,9 @@ jobs:
 
       - name: Run Trivy IaC Security Scan
         id: trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "config"
-          scan-ref: "."
-          format: "table"
-          exit-code: "0"
-          severity: "CRITICAL,HIGH"
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          trivy config . --format table --severity CRITICAL,HIGH --exit-code 0
 
       - name: Terraform Plan
         id: plan
