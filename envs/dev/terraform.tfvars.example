@@ -1,0 +1,3 @@
+region      = "us-west-2"
+project     = "tier3"
+environment = "dev"
