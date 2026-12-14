@@ -46,3 +46,5 @@ module "web" {
   db_username   = var.db_username
   db_secret_arn = module.database.master_secret_arn
 }
+
+# CI pipeline verification
